@@ -2,24 +2,8 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <math.h>
+#include "shaders.h"
 
-const char* vertexShaderSource = "#version 330 core\n"
-    "layout (location = 0) in vec3 aPos;\n"
-    "out vec4 ourColor;\n"
-    "layout (location = 1) in vec3 aColor;\n"
-    "void main()\n"
-    "{\n"
-    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-    "   ourColor = vec4(aColor, 1.0f); \n"
-    "}\0";
-const char *fragmentShaderSource = "#version 330 core\n"
-    "out vec4 FragColor;\n"
-    "in vec4 vertexColor;\n"
-    "in vec4 ourColor;\n"
-    "void main()\n"
-    "{\n"
-    "   FragColor = ourColor;\n"
-    "}\n\0";
 
 void compilationChecker(unsigned int shader);
 void framebuffer_resize_callback(GLFWwindow* window, int width, int height);
@@ -48,29 +32,8 @@ int main(){
     glViewport(0,0,800,600);
     glfwSetFramebufferSizeCallback(window, framebuffer_resize_callback);
 
+    Shader shader = Shader("../src/shader.vs", "../src/shader.fs");
 
-
-    unsigned int vertexShader;
-    vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
-    glCompileShader(vertexShader);
-    compilationChecker(vertexShader);
-
-    unsigned int fragmentShader;
-    fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-    glCompileShader(fragmentShader);
-    compilationChecker(fragmentShader);
-    
-    unsigned int shaderProgram;
-    shaderProgram = glCreateProgram();
-
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
-    glLinkProgram(shaderProgram);
-    
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
 
     float vertices[] = {
     -0.0f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
@@ -120,13 +83,12 @@ int main(){
         glfwPollEvents();
         float timeValue = glfwGetTime();
         float greenValue = (sin(timeValue)/2.0f)+.5f;
-        int vertexColorLocation = glGetUniformLocation(shaderProgram, "ourColor");
+        //int vertexColorLocation = glGetUniformLocation(shaderProgram, "ourColor");
 
         glClearColor(0.2f, 0.3f,0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        glUseProgram(shaderProgram);
-        glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
+        shader.use();
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
         // glBindVertexArray(VAO1);
