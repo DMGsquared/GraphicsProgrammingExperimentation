@@ -8,5 +8,5 @@ target_include_directories(glad PUBLIC dependencies/glad/include)
 
 add_subdirectory(dependencies/glfw glfw_build)
 
-add_executable(${PROJECT_NAME} src/main.cpp)
+add_executable(${PROJECT_NAME} src/main.cpp src/shaders.h)
 target_link_libraries(${PROJECT_NAME} PRIVATE glad glfw)
