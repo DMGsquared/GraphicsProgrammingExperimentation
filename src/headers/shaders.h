@@ -66,7 +66,7 @@ public:
         glUniform1i(glGetUniformLocation(ID, name.c_str()), (int) value);
     }
 
-        void setInt(const std::string &name, int value) const
+    void setInt(const std::string &name, int value) const
     { 
         glUniform1i(glGetUniformLocation(ID, name.c_str()), value); 
     }
@@ -93,6 +93,10 @@ public:
             glUniform4fv(location, count, value);
             break;
         }
+    }
+    void deleteProgram()
+    {
+        glDeleteProgram(ID);
     }
 private:
     void checkCompileErrors(unsigned int shader, std::string type){
